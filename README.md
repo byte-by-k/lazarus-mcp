@@ -8,6 +8,22 @@
 
 ---
 
+## Why Lazarus MCP instead of dashboards or REST APIs?
+
+I wanted to explore how operational failure records and recovery actions could be exposed as domain-specific tools to different AI clients.
+
+Dashboards and SQL queries are useful for investigating failures, and REST APIs are a perfectly reasonable way to expose recovery operations. What I wanted to explore was a common tool interface that different AI clients could discover and use without maintaining a separate integration for each client.
+
+| Alternative | Trade-off |
+| --- | --- |
+| SQL and dashboards | Excellent for precise queries and human monitoring; Lazarus MCP adds structured tools for conversational investigation. |
+| REST APIs | Good for deterministic integrations; MCP standardizes tool discovery and invocation for compatible agents. |
+| Generic database MCP servers | Flexible for exploration; Lazarus MCP exposes domain-specific failure and recovery operations rather than requiring arbitrary SQL. |
+
+**When I'd use it:** AI-assisted incident triage and controlled recovery. I would keep dashboards for monitoring and direct APIs for deterministic automation. Production recovery tools require authorization, auditing, payload redaction and approval gates for consequential replay actions; MCP alone does not provide those guarantees.
+
+---
+
 ## Overview
 
 `lazarus-mcp` is an **MCP (Model Context Protocol) server** that exposes the failure database populated by [`lazarus-lib`](https://github.com/byte-by-k/lazarus-lib) as structured, AI-queryable tools.
